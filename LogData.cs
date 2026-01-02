@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Reflection;
 using System.Text;
+using HS.Utils;
 
 namespace HS.Log
 {
     public class LogData
     {
-        private LogData() {  Timestamp = DateTime.Now; }
+        private LogData() { Timestamp = DateTime.Now; }
 
         /// <summary>
         /// 로그 데이터 생성
@@ -39,7 +40,7 @@ namespace HS.Log
         public LogData(Exception Exception, LogLevel Level = LogLevel.ERROR) : this()
         { 
             this.Exception = Exception;
-            this.Message = Exception?.Message;
+            this.Message = ExceptionUtils.ToMessage(Exception);
             this.Level = Level; 
             this.Tag = Assembly.GetCallingAssembly().GetName().Name;
         }
@@ -52,7 +53,7 @@ namespace HS.Log
         public LogData(string Tag, Exception Exception, LogLevel Level = LogLevel.ERROR) : this()
         {
             this.Exception = Exception;
-            this.Message = Exception?.Message;
+            this.Message = ExceptionUtils.ToMessage(Exception);
             this.Level = Level; 
             this.Tag = Tag;
         }
