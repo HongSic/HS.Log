@@ -1,4 +1,4 @@
-﻿using HS.Log.Logger;
+using HS.Log.Logger;
 using System;
 using System.Collections.Generic;
 using System.Text;
