@@ -3,7 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading;
+#if !NET20
 using System.Threading.Tasks;
+#endif
 
 namespace HS.Log
 {
@@ -97,6 +99,7 @@ namespace HS.Log
             if (UseQueue) { if (QueueCount < MaxQueue) LogQueue.Enqueue(data); }
             else _Write(data);
         }
+#if !NET20
         private static async Task _WriteAsync(LogData data)
         {
             bool Continue = true;
@@ -115,6 +118,7 @@ namespace HS.Log
             if (UseQueue) { if (QueueCount < MaxQueue) LogQueue.Enqueue(data); }
             else await _WriteAsync(data);
         }
+#endif
         #endregion
 
         #region Utils

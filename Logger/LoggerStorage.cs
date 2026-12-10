@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
+#if !NET20
 using System.Threading.Tasks;
+#endif
 using HS.Utils.Text;
 
 namespace HS.Log.Logger
@@ -61,11 +63,13 @@ namespace HS.Log.Logger
             if (Log.Count <= Buffer) try { Log.Enqueue(Data); } catch (Exception ex) {  }
             else { Log.Dequeue(); Log.Enqueue(Data); }
         }
+#if !NET20
         public override Task WriteAsync(LogData Data)
         {
             Write(Data);
             return Task.CompletedTask;
         }
+#endif
         #endregion
 
         #region Override

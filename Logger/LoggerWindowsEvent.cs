@@ -1,5 +1,7 @@
 using System.Reflection;
+#if !NET20
 using System.Threading.Tasks;
+#endif
 
 namespace HS.Log.Logger
 {
@@ -15,11 +17,13 @@ namespace HS.Log.Logger
             this.Name = Name;
         }
 
+#if !NET20
         public override Task WriteAsync(LogData Data)
         {
             Write(Data);
             return Task.CompletedTask;
         }
+#endif
 
         public override void Write(LogData Data)
         {

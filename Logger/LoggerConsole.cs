@@ -1,5 +1,7 @@
 using System;
+#if !NET20
 using System.Threading.Tasks;
+#endif
 
 namespace HS.Log.Logger
 {
@@ -73,7 +75,9 @@ namespace HS.Log.Logger
             }
             else Console.WriteLine(message);
         }
+#if !NET20
         public override Task WriteAsync(LogData Data) { Write(Data); return Task.CompletedTask; }
+#endif
 
         public override void Dispose() { }
     }
